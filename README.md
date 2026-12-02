@@ -1,6 +1,7 @@
 # PMO-Cockpit
 
-Schlankes Portfolio- und Ressourcen-Cockpit auf Jira Cloud für PMOs: Multiprojektansicht mit Ampeln,
+Das Steuerungs-Cockpit für den Mittelstand: Statusberichte in 5 Minuten statt 60, Steering-Meetings fertig
+vorbereitet, alle Projekte in einer Sicht – ob in Jira oder nicht. Multiprojektansicht mit Ampeln,
 wöchentliche Status-Updates mit KI-Entwurf, Lenkungsausschuss-Bericht auf Knopfdruck und einfache
 Kapazitätsplanung mit Engpass-Ansicht.
 

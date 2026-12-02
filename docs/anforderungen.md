@@ -1,6 +1,6 @@
 # PMO-Cockpit für Jira – Vorgehen & Anforderungen (MVP)
 
-Stand: 02.12.2026 · Version 3 (Grundsatzfragen geklärt, Umfang erweitert) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
+Stand: 02.12.2026 · Version 4 (Positionierung und Produktform festgelegt) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
 
 > Diese Datei ist die Basis für die Umsetzung. Änderungen an Anforderungen werden hier per Pull Request gepflegt;
 > IDs (z. B. `K-03`) bleiben stabil und werden in Commits, PRs und Tests referenziert.
@@ -12,7 +12,19 @@ Das PMO-Cockpit (Arbeitstitel) ist ein schlankes Portfolio-Tool auf Jira Cloud, 
 - **Problem:** PMOs bauen ihr Portfolio-Reporting in Excel und PowerPoint aus Jira-Daten zusammen, jede Woche von Hand. Wer wann wo überbucht ist, weiß niemand verlässlich.
 - **Zielgruppe:** Die Steuerungsebene in Unternehmen mit Jira Cloud (Standard): Management, PMO und Projektleiter. Im Portfolio stehen alle Jira-Spaces und zusätzlich Projekte, die nur im Cockpit angelegt werden, weil sie nicht in Jira laufen. Größe als Annahme: 5–50 parallele Projekte, ein PMO aus 1–3 Personen, Schwerpunkt DACH.
 - **Lösung:** Steuerungsdaten (Ziele, Ampeln, Phasen, Meilensteine, Budget, Ressourcenbedarf, Entscheidungen) liegen im Cockpit, Umsetzungsdaten (Tickets, Fortschritt) kommen live aus Jira. Projekte ohne Jira werden mit denselben Feldern direkt im Cockpit geführt.
-- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Atlassian Home liefert Status-Kommunikation, aber keine Kapazitätssicht und keine Portfolio-Steuerung. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
+- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Meisterplan ist ein starkes Portfolio-Tool für eigene Ressourcenmanager (ab 600 $ pro Monat für 50 Ressourcen). Atlassian Home liefert Status-Kommunikation, aber keine Portfolio-Steuerung. Microsoft hat Project Online am 30.09.2026 eingestellt; der Nachfolger Planner Premium hat Gantt und Portfolios, aber kaum Ressourcenmanagement. Dadurch suchen gerade viele PMOs eine Alternative. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
+
+### Positionierung und Mehrwert
+
+**„Das Steuerungs-Cockpit für den Mittelstand: Statusberichte in 5 Minuten statt 60, Steering-Meetings fertig vorbereitet, alle Projekte in einer Sicht – ob in Jira oder nicht.“**
+
+Gantt, Heatmap und Ampeln haben alle Tools. Der Mehrwert liegt nicht in mehr Funktionen, sondern in weniger Arbeit:
+
+1. **Reporting fast ohne Aufwand:** Projektleiter sprechen ihren Status ein oder bestätigen einen KI-Entwurf aus Jira, statt wöchentlich PowerPoint zu bauen. Bei 20 Projektleitern sind das rund 80 Stunden im Monat. (U-02, U-03, U-06)
+2. **Steering-Meeting fertig vorbereitet:** Rote Projekte, Entscheidungsbedarf und Engpässe ergeben automatisch die Agenda; Entscheidungen und Maßnahmen werden im Tool festgehalten. (O-01, E-01 bis E-03, S-05)
+3. **Ein Portfolio für alle Projekte:** Jira-Projekte, Projekte ohne Jira und künftig Umsteiger aus MS Project in einer Sicht, eingerichtet in einer Stunde, auf Deutsch, mit Daten in der EU. (P-01, S-03, I-02)
+
+Diese drei Punkte entscheiden über Prioritäten: Was keinen davon stärkt, kommt später. Sie gelten als Annahme, bis die PMO-Gespräche sie bestätigen.
 
 ## Vorgehen
 
@@ -20,7 +32,7 @@ Erst das Problem bestätigen, dann bauen: Bis zum ersten Code vergehen nur drei 
 
 ```mermaid
 flowchart TD
-    P1["1 · Discovery (2 Wochen)<br/>5–10 Gespräche mit PMO-Leitungen, Entscheidung Jira-App oder eigenes Tool (technischer Test)"]
+    P1["1 · Discovery (2 Wochen)<br/>5–10 Gespräche mit PMO-Leitungen, Positionierung und Produktform bestätigen"]
     G1{{"Gate: mind. 5 PMOs bestätigen das Problem und würden testen"}}
     P2["2 · Klick-Prototyp (1 Woche)<br/>Vier Kernansichten mit Daten aus der Jira-Testinstanz"]
     G2{{"Gate: 2–3 Unternehmen sagen einen Pilot mit echten Jira-Daten zu"}}
@@ -168,11 +180,11 @@ Technisch liest der Sync per Jira-REST-API (Suche per JQL) nur die nötigen Feld
 
 ## Technische Architektur
 
-Offen ist noch, ob das Cockpit eine Jira-App (Forge, Vertrieb über den Atlassian Marketplace) oder ein eigenständiges Tool wird. Entschieden wird in Phase 1 nach einem technischen Test mit der eigenen Jira-Instanz. Bis dahin wird die Kernlogik (Grundmodell, Ampeln, Ressourcen) getrennt von der Jira-Anbindung gebaut, damit beide Wege offen bleiben.
+Empfehlung (vorläufig, endgültig nach den PMO-Gesprächen): ein eigenes Tool mit Jira als erster und bester Anbindung. Die Anforderungen gehen über Jira hinaus (Projekte ohne Jira, Import aus MS Project, später SAP), und die Umsteiger von Project Online arbeiten oft nicht oder nur teilweise mit Jira. Als Jira-App wäre das Cockpit auf Jira-Kunden beschränkt und würde direkt mit Atlassian konkurrieren, das Kapazitätsplanung und Budgets gerade selbst in Jira einführt.
 
-Die Tendenz hat sich durch die Antworten verschoben. Da kein Entwickler im Team ist und alle Zielkunden Jira Cloud nutzen, spricht viel für eine Jira-App: Atlassian übernimmt Hosting, Login und einen Teil der Sicherheit, der Marketplace den Vertrieb. Daten der App können in Atlassians eigenem Speicher liegen, inklusive EU-Datenresidenz ([Atlassian](https://developer.atlassian.com/platform/forge/data-residency)). Dafür ist die App an Jira-Kunden gebunden und an die Grenzen der Plattform.
+Ohne eigenen Entwickler gilt: fertige Dienste für Login, Datenbank und Hosting nutzen, nichts davon selbst bauen. Die Kernlogik bleibt von der Jira-Anbindung getrennt, damit weitere Quellen (MS Planner, Excel, SAP) dazukommen können. Eine kleine Jira-App kann später zusätzlich als Vertriebsweg über den Atlassian Marketplace dienen; Forge würde dabei EU-Datenresidenz unterstützen ([Atlassian](https://developer.atlassian.com/platform/forge/data-residency)).
 
-Variante eigenständige SaaS:
+Eigenes Tool: eine Web-App in der EU, die Jira nur liest.
 
 ```mermaid
 flowchart TB
@@ -208,7 +220,7 @@ flowchart TB
 | Gestaltung und Umfang | an Plattform-Limits gebunden (Laufzeit, Speicher, Oberfläche) | frei |
 | Bau mit Claude Code | plattformspezifisch, weniger Beispiele | Standard-Web-Stack |
 
-Stack, falls eigenständige SaaS (falls Jira-App: Forge mit TypeScript, Oberfläche als Custom UI in React, Daten in Forge SQL):
+Stack für das eigene Tool (vorläufig):
 
 - **Web-App und API:** Next.js mit TypeScript
 - **Datenbank:** PostgreSQL in der EU (z. B. Supabase oder Neon)
@@ -220,10 +232,12 @@ Stack, falls eigenständige SaaS (falls Jira-App: Forge mit TypeScript, Oberflä
 
 ## Entscheidungen und offene Fragen
 
-Neun Grundsatzfragen sind seit 02.12.2026 geklärt, vier sind noch offen. Die Entscheidungen sind oben in Anforderungen, Datenmodell und Architektur eingearbeitet.
+Elf Grundsatzfragen sind seit 02.12.2026 geklärt, drei sind noch offen. Die Entscheidungen sind oben in Anforderungen, Datenmodell und Architektur eingearbeitet.
 
 | Thema | Entscheidung | Wirkt auf |
 | --- | --- | --- |
+| Positionierung | Drei Mehrwerte: Reporting fast ohne Aufwand, Steering fertig vorbereitet, ein Portfolio für alle Projekte. Sie steuern die Prioritäten | Produktidee, alle Module |
+| Produktform | Eigenes Tool mit Jira als erster Anbindung (vorläufig, endgültig nach den PMO-Gesprächen); Jira-App später optional als Vertriebsweg | Architektur, Vertrieb |
 | Zielgruppe | Steuerungsebene: Management, PMO, Projektleiter. Jira-Projekte plus Projekte, die nur im Cockpit angelegt werden | P-01, P-02, S-03 |
 | Pilot | Eigene Jira-Cloud-Instanz als Testinstanz, von Claude mit Beispiel-Spaces verschiedener Art befüllt | Vorgehen, nächste Schritte |
 | Jira-Variante | Nur Jira Cloud (Standard) | J-01 |
@@ -236,19 +250,18 @@ Neun Grundsatzfragen sind seit 02.12.2026 geklärt, vier sind noch offen. Die En
 
 Noch offen:
 
-- [ ] **Jira-App oder eigenes Tool:** Entscheidung nach technischem Test in Phase 1 (Kriterien siehe Architektur)
-- [ ] **Vertrieb:** hängt an der Entscheidung oben; bei einer Jira-App läuft er über den Atlassian Marketplace
-- [ ] **Preismodell:** pro Nutzer, pro PMO-Lizenz oder pro Anzahl Projekte; in den PMO-Gesprächen testen
+- [ ] **Bestätigung von Produktform und Positionierung:** in den PMO-Gesprächen mit vier Prüffragen: Wie viele Stunden kostet das Reporting heute? Wie wird das Steering vorbereitet? Welcher Anteil der Projekte läuft nicht in Jira? Was würdet ihr zahlen?
+- [ ] **Preismodell:** pro Nutzer, pro PMO-Lizenz oder pro Anzahl Projekte; in den Gesprächen testen
 - [ ] **Budget und Zeit:** Stunden pro Woche und Budget für Hosting, Tools und Pentest
 
 ## Nächste Schritte (2 Wochen)
 
 Ziel: Das Problem ist bestätigt und ein klickbarer Prototyp ist von echten PMOs gesehen worden.
 
-- [x] Grundsatzfragen beantwortet (02.12.2026)
+- [x] Grundsatzfragen beantwortet, Positionierung und Produktform festgelegt (02.12.2026)
 - [x] Eigenes GitHub-Repository PMO-cockpit angelegt, getrennt von der ESG-Plattform
+- [ ] Gesprächsleitfaden für die PMO-Gespräche mit den vier Prüffragen erstellen
 - [ ] Jira-Testinstanz mit 8–10 Beispiel-Spaces verschiedener Art befüllen (Scrum, Kanban, Business, Projekt mit Meilensteinen), inklusive Personen, Rollen und Personentagen
-- [ ] Technischer Test: je ein Mini-Prototyp als Jira-App und als SaaS, der die Spaces liest und zu einem Portfolio zusammenführt; danach Entscheidung
-- [ ] Klick-Prototyp der vier Kernansichten mit Daten aus der Testinstanz (Portfolio, Projektseite mit Update, Bericht, Kapazitäts-Heatmap)
-- [ ] 5 Gespräche mit PMO-Leitungen führen, Prototyp zeigen, Preismodell testen
+- [ ] Klick-Prototyp der vier Kernansichten mit Daten aus der Testinstanz, mit Fokus auf die drei Mehrwerte (Portfolio, Statusbericht per Sprache oder KI-Entwurf, Steering-Agenda, Kapazitäts-Heatmap)
+- [ ] 5 Gespräche mit PMO-Leitungen führen, auch mit Umsteigern von Project Online; Prototyp zeigen, Preismodell testen
 - [ ] Zeit- und Budgetrahmen festlegen
