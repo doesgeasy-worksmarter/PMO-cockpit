@@ -1,6 +1,6 @@
 # PMO-Cockpit für Jira – Vorgehen & Anforderungen (MVP)
 
-Stand: 02.12.2026 · Version 4 (Positionierung und Produktform festgelegt) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
+Stand: 02.12.2026 · Version 5 (Großunternehmen und Power BI ergänzt) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
 
 > Diese Datei ist die Basis für die Umsetzung. Änderungen an Anforderungen werden hier per Pull Request gepflegt;
 > IDs (z. B. `K-03`) bleiben stabil und werden in Commits, PRs und Tests referenziert.
@@ -10,19 +10,19 @@ Stand: 02.12.2026 · Version 4 (Positionierung und Produktform festgelegt) · Qu
 Das PMO-Cockpit (Arbeitstitel) ist ein schlankes Portfolio-Tool auf Jira Cloud, das ein PMO in unter einer Stunde einrichtet. Es zeigt alle wichtigen Projekte mit Ampel, holt wöchentliche Status-Updates mit KI-Entwurf ein, erzeugt den Bericht für den Lenkungsausschuss auf Knopfdruck und macht Ressourcen-Engpässe pro Monat sichtbar.
 
 - **Problem:** PMOs bauen ihr Portfolio-Reporting in Excel und PowerPoint aus Jira-Daten zusammen, jede Woche von Hand. Wer wann wo überbucht ist, weiß niemand verlässlich.
-- **Zielgruppe:** Die Steuerungsebene in Unternehmen mit Jira Cloud (Standard): Management, PMO und Projektleiter. Im Portfolio stehen alle Jira-Spaces und zusätzlich Projekte, die nur im Cockpit angelegt werden, weil sie nicht in Jira laufen. Größe als Annahme: 5–50 parallele Projekte, ein PMO aus 1–3 Personen, Schwerpunkt DACH.
+- **Zielgruppe:** Die Steuerungsebene in Unternehmen mit Jira Cloud (Standard): Management, PMO und Projektleiter. Im Portfolio stehen alle Jira-Spaces und zusätzlich Projekte, die nur im Cockpit angelegt werden, weil sie nicht in Jira laufen. Zwei Segmente: Mittelstand mit 5–50 parallelen Projekten (schneller Start ohne Beratung) und Großunternehmen mit Hunderten bis über 1.000 Jira-Spaces an vielen Standorten, oft ohne übergeordnete Steuerung. Schwerpunkt DACH.
 - **Lösung:** Steuerungsdaten (Ziele, Ampeln, Phasen, Meilensteine, Budget, Ressourcenbedarf, Entscheidungen) liegen im Cockpit, Umsetzungsdaten (Tickets, Fortschritt) kommen live aus Jira. Projekte ohne Jira werden mit denselben Feldern direkt im Cockpit geführt.
-- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Meisterplan ist ein starkes Portfolio-Tool für eigene Ressourcenmanager (ab 600 $ pro Monat für 50 Ressourcen). Atlassian Home liefert Status-Kommunikation, aber keine Portfolio-Steuerung. Microsoft hat Project Online am 30.09.2026 eingestellt; der Nachfolger Planner Premium hat Gantt und Portfolios, aber kaum Ressourcenmanagement. Dadurch suchen gerade viele PMOs eine Alternative. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
+- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Meisterplan ist ein starkes Portfolio-Tool für eigene Ressourcenmanager (ab 600 $ pro Monat für 50 Ressourcen). Atlassian Home liefert Status-Kommunikation, aber keine Portfolio-Steuerung. Microsoft hat Project Online am 30.09.2026 eingestellt; der Nachfolger Planner Premium hat Gantt und Portfolios, aber kaum Ressourcenmanagement. Dadurch suchen gerade viele PMOs eine Alternative. Viele Großunternehmen verbinden Jira mit Power BI und aktualisieren mehrmals täglich. Das zeigt den Stand, steuert aber nicht: keine Statusberichte, keine Entscheidungen, keine Ressourcenplanung. Das Cockpit ergänzt Power BI, statt es zu ersetzen (R-06): Power BI zeigt, das Cockpit steuert. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
 
 ### Positionierung und Mehrwert
 
-**„Das Steuerungs-Cockpit für den Mittelstand: Statusberichte in 5 Minuten statt 60, Steering-Meetings fertig vorbereitet, alle Projekte in einer Sicht – ob in Jira oder nicht.“**
+**„Das Steuerungs-Cockpit für Unternehmen mit vielen Projekten: Statusberichte in 5 Minuten statt 60, Steering-Meetings fertig vorbereitet, alle Projekte in einer Sicht – ob in Jira oder nicht.“**
 
 Gantt, Heatmap und Ampeln haben alle Tools. Der Mehrwert liegt nicht in mehr Funktionen, sondern in weniger Arbeit:
 
 1. **Reporting fast ohne Aufwand:** Projektleiter sprechen ihren Status ein oder bestätigen einen KI-Entwurf aus Jira, statt wöchentlich PowerPoint zu bauen. Bei 20 Projektleitern sind das rund 80 Stunden im Monat. (U-02, U-03, U-06)
 2. **Steering-Meeting fertig vorbereitet:** Rote Projekte, Entscheidungsbedarf und Engpässe ergeben automatisch die Agenda; Entscheidungen und Maßnahmen werden im Tool festgehalten. (O-01, E-01 bis E-03, S-05)
-3. **Ein Portfolio für alle Projekte:** Jira-Projekte, Projekte ohne Jira und künftig Umsteiger aus MS Project in einer Sicht, eingerichtet in einer Stunde, auf Deutsch, mit Daten in der EU. (P-01, S-03, I-02)
+3. **Ein Portfolio für alle Projekte:** Jira-Projekte, Projekte ohne Jira und künftig Umsteiger aus MS Project in einer Sicht, vom Mittelstand bis zu über 1.000 Spaces an vielen Standorten, auf Deutsch, mit Daten in der EU. (P-01, S-03, I-02)
 
 Diese drei Punkte entscheiden über Prioritäten: Was keinen davon stärkt, kommt später. Sie gelten als Annahme, bis die PMO-Gespräche sie bestätigen.
 
@@ -36,7 +36,7 @@ flowchart TD
     G1{{"Gate: mind. 5 PMOs bestätigen das Problem und würden testen"}}
     P2["2 · Klick-Prototyp (1 Woche)<br/>Vier Kernansichten mit Daten aus der Jira-Testinstanz"]
     G2{{"Gate: 2–3 Unternehmen sagen einen Pilot mit echten Jira-Daten zu"}}
-    P3["3 · MVP-Entwicklung (8–10 Wochen)<br/>Die 27 Must-Anforderungen: Zeitplan, Standardbericht, Budget, Heatmap"]
+    P3["3 · MVP-Entwicklung (8–10 Wochen)<br/>Die 30 Must-Anforderungen: Zeitplan, Standardbericht, Budget, Heatmap"]
     G3{{"Gate: Sicherheitscheck bestanden, Pilotkunden eingerichtet"}}
     P4["4 · Pilot (8 Wochen)<br/>Wöchentliche Nutzung, Release alle 2 Wochen"]
     G4{{"Gate: Pilotkunden nutzen es wöchentlich und wollen zahlen"}}
@@ -64,7 +64,7 @@ So läuft die Entwicklung mit Claude Code ab:
 
 ## Funktionale Anforderungen
 
-62 Anforderungen in 12 Modulen. Die 27 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
+70 Anforderungen in 12 Modulen. Die 30 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
 
 Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, Kernmeilensteine, Budget und Personentage. Aufgabenplanung bleibt in Jira. So wird es kein zweites MS Project, sondern die einfache Sicht darüber.
 
@@ -133,6 +133,21 @@ Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, K
 | A-04 | Administration | Ampelkriterien und Zusatzfelder konfigurierbar | Should (V1) |
 | A-05 | Administration | Audit-Log aller Änderungen | Should (V1) |
 
+### Zusätzlich für große Portfolios
+
+Großunternehmen haben über 1.000 Spaces an vielen Standorten. Dafür braucht es Massen-Einrichtung, Organisationsstruktur, Rechte nach Standort und eine Brücke zu Power BI.
+
+| ID | Modul | Anforderung | Priorität |
+| --- | --- | --- | --- |
+| P-10 | Portfolio | Organisationsstruktur als Dimension: Gesellschaft, Standort, Bereich; Filter und Verdichtung danach | Must (MVP) |
+| P-11 | Portfolio | Ansichten für sehr viele Projekte: gespeicherte Filter, Verdichtung statt endloser Listen, Timeline nach Gruppen auf- und zuklappbar | Should (V1) |
+| J-06 | Jira-Integration | Inkrementeller Sync: nur seit dem letzten Abgleich geänderte Vorgänge, mehrmals täglich (z. B. alle 15 min), unter Beachtung der Jira-API-Limits | Must (MVP) |
+| J-07 | Jira-Integration | Massen-Einrichtung: Regeln, welche Spaces als Projekt zählen (z. B. nach Jira-Projektkategorie, ohne archivierte oder Service-Spaces), und automatische Zuweisung der Space-Abbildung nach Kategorie | Must (MVP) |
+| J-08 | Jira-Integration | Mehrere Jira-Cloud-Sites je Mandant (z. B. je Standort oder Gesellschaft) | Should (V1) |
+| R-06 | Berichte | Anbindung an Power BI und andere BI-Tools: Cockpit-Daten (Ampeln, Updates, Entscheidungen, Ressourcen) als Datenquelle bereitstellen | Should (V1) |
+| A-06 | Administration | Rechte nach Organisationseinheit: z. B. Standortleitung sieht nur ihren Standort, Management alles verdichtet | Should (V1) |
+| A-07 | Administration | Unternehmens-Login per SAML bzw. Entra ID und automatische Nutzerverwaltung (SCIM) | Should (V1) |
+
 ## Nicht-funktionale Anforderungen
 
 Für DACH-Kunden entscheiden Datenschutz und schnelle Einrichtung über den Kauf, nicht die Feature-Anzahl.
@@ -143,8 +158,10 @@ Für DACH-Kunden entscheiden Datenschutz und schnelle Einrichtung über den Kauf
 | KI | Verarbeitung in der EU möglich, kein Training mit Kundendaten, pro Mandant abschaltbar |
 | Sicherheit | Jira-Zugriff nur lesend, Zugangsdaten verschlüsselt, Mandantentrennung in der Datenbank, tägliche Backups, externer Pentest vor dem ersten echten Kunden |
 | Qualität ohne eigenes Entwicklerteam | Automatische Tests je Anforderung, Standarddienste statt Eigenbau, regelmäßige Updates der Bibliotheken, jede Änderung über Pull Request mit Testergebnis |
-| Performance | Portfolio mit 200 Projekten lädt in unter 2 s; Sync von 10.000 Jira-Issues in unter 5 min |
-| Einrichtung | Vom ersten Login bis zum ersten Portfolio unter 60 min, ohne Beratung |
+| Performance | Portfolio mit 2.000 Projekten lädt in unter 3 s; erster Abgleich von 500.000 Jira-Vorgängen in unter 2 h, danach Änderungen alle 15 min |
+| Skalierung | Ausgelegt für Mandanten mit über 1.000 Projekten, mehreren Jira-Sites und Tausenden Nutzern; Lasttest mit künstlich erzeugten Daten vor dem ersten Großkunden |
+| Großkunden-Anforderungen | Unternehmens-Login (SAML, SCIM), Audit-Log; Nachweise wie ISO 27001 später, sobald Großkunden sie verlangen |
+| Einrichtung | Mittelstand: vom ersten Login bis zum ersten Portfolio unter 60 min, ohne Beratung. Großunternehmen: Massen-Einrichtung per Regeln statt Space für Space |
 | Sprache | Deutsch und Englisch, Berichte in beiden Sprachen |
 | Benachrichtigungen | Zum Start nur E-Mail; Anbindung von Teams und Slack so vorsehen, dass sie später ohne Umbau dazukommt |
 | Verfügbarkeit | 99,5 % im Monat, Statusseite |
@@ -155,13 +172,15 @@ Jira bleibt die Quelle für Umsetzung und Fortschritt, das Cockpit hält alles z
 
 | Entität | Kernfelder | Quelle |
 | --- | --- | --- |
-| Mandant | Name, Jira-Site, Einstellungen, Berichtsvorlage, KI an/aus | Cockpit |
-| Nutzer | Name, E-Mail, Rolle | Cockpit (Login per SSO bzw. Jira-Konto) |
+| Mandant | Name, Einstellungen, Berichtsvorlage, KI an/aus | Cockpit |
+| Jira-Site | Mandant, Adresse, Zugang, Regeln für Massen-Einrichtung (welche Spaces zählen, Vorlage nach Kategorie), letzter Abgleich | Cockpit |
+| Organisationseinheit | Typ (Gesellschaft, Standort, Bereich), Name, übergeordnete Einheit | Cockpit (später Import aus HR/Entra ID) |
+| Nutzer | Name, E-Mail, Rolle, Organisationseinheiten mit Leserecht | Cockpit (Login per SSO, später SCIM) |
 | Portfolio / Programm | Name, Verantwortliche, übergeordnete Ebene, zugeordnete Projekte | Cockpit |
 | Projektantrag | Idee, Nutzen, Kosten, Personentage, Bewertung, Freigabestatus | Cockpit |
-| Projekt | Herkunft (Jira-Space oder manuell), Ziel, Nutzen, Scope, PL, Sponsor, Phasenmodell, Start, Ende, Priorität, Ampeln | Cockpit; bei Jira-Projekten verknüpft mit genau einem Space |
-| Space-Abbildung | Space-Key, Vorlage (Scrum, Kanban, Business), Vorgangstyp → Meilenstein / Arbeitspaket / Risiko, Status → erledigt, letzter Sync | Cockpit |
-| Fortschritt | Issues gesamt/erledigt, überfällig, Blocker, Story Points | Jira (berechnet beim Sync über die Space-Abbildung) |
+| Projekt | Herkunft (Jira-Space oder manuell), Organisationseinheit, Ziel, Nutzen, Scope, PL, Sponsor, Phasenmodell, Start, Ende, Priorität, Ampeln | Cockpit; bei Jira-Projekten verknüpft mit genau einem Space |
+| Space-Abbildung | Site, Space-Key, Kategorie, Vorlage (Scrum, Kanban, Business), Vorgangstyp → Meilenstein / Arbeitspaket / Risiko, Status → erledigt | Cockpit |
+| Fortschritt | Issues gesamt/erledigt, überfällig, Blocker, Story Points | Jira (inkrementell abgeglichen über die Space-Abbildung) |
 | Phase | Projekt, Name, Start, Ende, Gate mit Checkliste | Cockpit |
 | Meilenstein | Projekt, Name, Plan-Datum, Ist-Datum, optional Jira-Vorgang oder -Version | Cockpit, Datum optional aus Jira |
 | Abhängigkeit | Vorgänger, Nachfolger (Phase oder Meilenstein, auch projektübergreifend), Puffer in Tagen | Cockpit |
@@ -172,7 +191,7 @@ Jira bleibt die Quelle für Umsetzung und Fortschritt, das Cockpit hält alles z
 | Maßnahme | Inhalt, Owner, Termin, Status, Herkunft (Steering-Meeting) | Cockpit |
 | Budget | Projekt, Plan, Ist, Prognose, Stand | Cockpit (manuell, später Import aus Excel oder SAP) |
 | Rolle | Bezeichnung (z. B. Backend, Projektleitung, Fachbereich) | Cockpit |
-| Person | Name, Team, Rollen, verfügbare Personentage pro Monat, Abwesenheiten | Cockpit (später Import aus HR/Entra ID) |
+| Person | Name, Organisationseinheit, Rollen, verfügbare Personentage pro Monat, Abwesenheiten | Cockpit (später Import aus HR/Entra ID) |
 | Ressourcenbedarf | Projekt, Rolle oder Person, Monat, Personentage | Cockpit (wie im Projektantrag) |
 | Bericht | Typ, Zeitraum, Empfänger, PDF | Cockpit |
 
@@ -180,7 +199,7 @@ Technisch liest der Sync per Jira-REST-API (Suche per JQL) nur die nötigen Feld
 
 ## Technische Architektur
 
-Empfehlung (vorläufig, endgültig nach den PMO-Gesprächen): ein eigenes Tool mit Jira als erster und bester Anbindung. Die Anforderungen gehen über Jira hinaus (Projekte ohne Jira, Import aus MS Project, später SAP), und die Umsteiger von Project Online arbeiten oft nicht oder nur teilweise mit Jira. Als Jira-App wäre das Cockpit auf Jira-Kunden beschränkt und würde direkt mit Atlassian konkurrieren, das Kapazitätsplanung und Budgets gerade selbst in Jira einführt.
+Empfehlung (vorläufig, endgültig nach den PMO-Gesprächen): ein eigenes Tool mit Jira als erster und bester Anbindung. Die Anforderungen gehen über Jira hinaus (Projekte ohne Jira, Import aus MS Project, später SAP), und die Umsteiger von Project Online arbeiten oft nicht oder nur teilweise mit Jira. Als Jira-App wäre das Cockpit auf Jira-Kunden beschränkt und würde direkt mit Atlassian konkurrieren, das Kapazitätsplanung und Budgets gerade selbst in Jira einführt. Dazu kommt die Größe: Bei über 1.000 Spaces stößt eine Jira-App eher an Plattformgrenzen (Laufzeit, Speicher) als ein eigenes Tool.
 
 Ohne eigenen Entwickler gilt: fertige Dienste für Login, Datenbank und Hosting nutzen, nichts davon selbst bauen. Die Kernlogik bleibt von der Jira-Anbindung getrennt, damit weitere Quellen (MS Planner, Excel, SAP) dazukommen können. Eine kleine Jira-App kann später zusätzlich als Vertriebsweg über den Atlassian Marketplace dienen; Forge würde dabei EU-Datenresidenz unterstützen ([Atlassian](https://developer.atlassian.com/platform/forge/data-residency)).
 
@@ -238,7 +257,7 @@ Elf Grundsatzfragen sind seit 02.12.2026 geklärt, drei sind noch offen. Die Ent
 | --- | --- | --- |
 | Positionierung | Drei Mehrwerte: Reporting fast ohne Aufwand, Steering fertig vorbereitet, ein Portfolio für alle Projekte. Sie steuern die Prioritäten | Produktidee, alle Module |
 | Produktform | Eigenes Tool mit Jira als erster Anbindung (vorläufig, endgültig nach den PMO-Gesprächen); Jira-App später optional als Vertriebsweg | Architektur, Vertrieb |
-| Zielgruppe | Steuerungsebene: Management, PMO, Projektleiter. Jira-Projekte plus Projekte, die nur im Cockpit angelegt werden | P-01, P-02, S-03 |
+| Zielgruppe | Steuerungsebene: Management, PMO, Projektleiter. Jira-Projekte plus Projekte, die nur im Cockpit angelegt werden. Mittelstand und Großunternehmen (über 1.000 Spaces, viele Standorte) | P-01, P-02, S-03 |
 | Pilot | Eigene Jira-Cloud-Instanz als Testinstanz, von Claude mit Beispiel-Spaces verschiedener Art befüllt | Vorgehen, nächste Schritte |
 | Jira-Variante | Nur Jira Cloud (Standard) | J-01 |
 | Projekt in Jira | Ein Space ist ein Projekt. Unterschiedlich aufgebaute Spaces werden über eine Space-Abbildung vereinheitlicht und auf Programme und Portfolios verdichtet | J-01, J-05, P-07 |
@@ -261,7 +280,7 @@ Ziel: Das Problem ist bestätigt und ein klickbarer Prototyp ist von echten PMOs
 - [x] Grundsatzfragen beantwortet, Positionierung und Produktform festgelegt (02.12.2026)
 - [x] Eigenes GitHub-Repository PMO-cockpit angelegt, getrennt von der ESG-Plattform
 - [ ] Gesprächsleitfaden für die PMO-Gespräche mit den vier Prüffragen erstellen
-- [ ] Jira-Testinstanz mit 8–10 Beispiel-Spaces verschiedener Art befüllen (Scrum, Kanban, Business, Projekt mit Meilensteinen), inklusive Personen, Rollen und Personentagen
+- [ ] Jira-Testinstanz mit 8–10 Beispiel-Spaces verschiedener Art befüllen (Scrum, Kanban, Business, Projekt mit Meilensteinen), inklusive Personen, Rollen und Personentagen; zusätzlich ein künstlich erzeugter Datensatz mit 1.000 Projekten an mehreren Standorten für den Lasttest
 - [ ] Klick-Prototyp der vier Kernansichten mit Daten aus der Testinstanz, mit Fokus auf die drei Mehrwerte (Portfolio, Statusbericht per Sprache oder KI-Entwurf, Steering-Agenda, Kapazitäts-Heatmap)
-- [ ] 5 Gespräche mit PMO-Leitungen führen, auch mit Umsteigern von Project Online; Prototyp zeigen, Preismodell testen
+- [ ] 5 Gespräche mit PMO-Leitungen führen, auch mit Umsteigern von Project Online und 1–2 Großunternehmen, die heute Power BI auf Jira nutzen; Prototyp zeigen, Preismodell testen
 - [ ] Zeit- und Budgetrahmen festlegen
