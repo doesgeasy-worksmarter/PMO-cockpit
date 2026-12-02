@@ -10,7 +10,7 @@ Eigenständiges Projekt, getrennt von der ESG-Plattform.
 
 Phase 1 (Discovery). Es gibt noch keinen Code. Die Anforderungen sind die Basis für die Umsetzung:
 
-- [`docs/anforderungen.md`](docs/anforderungen.md) – Produktidee, Vorgehen, Anforderungsliste (35 Anforderungen, 20 im MVP),
+- [`docs/anforderungen.md`](docs/anforderungen.md) – Produktidee, Vorgehen, Anforderungsliste (38 Anforderungen, 23 im MVP),
   nicht-funktionale Anforderungen, Datenmodell, Architektur-Empfehlung, offene Fragen
 - [`CLAUDE.md`](CLAUDE.md) – Arbeitsregeln für die Entwicklung mit Claude Code
 
