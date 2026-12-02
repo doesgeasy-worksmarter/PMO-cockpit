@@ -1,6 +1,6 @@
 # PMO-Cockpit für Jira – Vorgehen & Anforderungen (MVP)
 
-Stand: 02.12.2026 · Arbeitsfassung · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
+Stand: 02.12.2026 · Version 4 (Positionierung und Produktform festgelegt) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
 
 > Diese Datei ist die Basis für die Umsetzung. Änderungen an Anforderungen werden hier per Pull Request gepflegt;
 > IDs (z. B. `K-03`) bleiben stabil und werden in Commits, PRs und Tests referenziert.
@@ -10,9 +10,21 @@ Stand: 02.12.2026 · Arbeitsfassung · Quelle: [Anforderungsdokument in Claude](
 Das PMO-Cockpit (Arbeitstitel) ist ein schlankes Portfolio-Tool auf Jira Cloud, das ein PMO in unter einer Stunde einrichtet. Es zeigt alle wichtigen Projekte mit Ampel, holt wöchentliche Status-Updates mit KI-Entwurf ein, erzeugt den Bericht für den Lenkungsausschuss auf Knopfdruck und macht Ressourcen-Engpässe pro Monat sichtbar.
 
 - **Problem:** PMOs bauen ihr Portfolio-Reporting in Excel und PowerPoint aus Jira-Daten zusammen, jede Woche von Hand. Wer wann wo überbucht ist, weiß niemand verlässlich.
-- **Zielgruppe (Annahme):** Mittelständische Unternehmen im DACH-Raum mit 5–50 parallelen Projekten, einem PMO aus 1–3 Personen und Jira Cloud.
-- **Lösung:** Steuerungsdaten (Ziele, Ampel, Meilensteine, Budget, Allokation) liegen im Cockpit, Umsetzungsdaten (Tickets, Fortschritt) kommen live aus Jira.
-- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Atlassian Home liefert Status-Kommunikation, aber keine Kapazitätssicht und keine Portfolio-Steuerung. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
+- **Zielgruppe:** Die Steuerungsebene in Unternehmen mit Jira Cloud (Standard): Management, PMO und Projektleiter. Im Portfolio stehen alle Jira-Spaces und zusätzlich Projekte, die nur im Cockpit angelegt werden, weil sie nicht in Jira laufen. Größe als Annahme: 5–50 parallele Projekte, ein PMO aus 1–3 Personen, Schwerpunkt DACH.
+- **Lösung:** Steuerungsdaten (Ziele, Ampeln, Phasen, Meilensteine, Budget, Ressourcenbedarf, Entscheidungen) liegen im Cockpit, Umsetzungsdaten (Tickets, Fortschritt) kommen live aus Jira. Projekte ohne Jira werden mit denselben Feldern direkt im Cockpit geführt.
+- **Abgrenzung:** BigPicture und Tempo sind mächtig, aber aufwendig in Einführung und Pflege. Meisterplan ist ein starkes Portfolio-Tool für eigene Ressourcenmanager (ab 600 $ pro Monat für 50 Ressourcen). Atlassian Home liefert Status-Kommunikation, aber keine Portfolio-Steuerung. Microsoft hat Project Online am 30.09.2026 eingestellt; der Nachfolger Planner Premium hat Gantt und Portfolios, aber kaum Ressourcenmanagement. Dadurch suchen gerade viele PMOs eine Alternative. Der eigentliche Gegner ist Excel: Das Cockpit muss schneller sein als die Excel-Liste.
+
+### Positionierung und Mehrwert
+
+**„Das Steuerungs-Cockpit für den Mittelstand: Statusberichte in 5 Minuten statt 60, Steering-Meetings fertig vorbereitet, alle Projekte in einer Sicht – ob in Jira oder nicht.“**
+
+Gantt, Heatmap und Ampeln haben alle Tools. Der Mehrwert liegt nicht in mehr Funktionen, sondern in weniger Arbeit:
+
+1. **Reporting fast ohne Aufwand:** Projektleiter sprechen ihren Status ein oder bestätigen einen KI-Entwurf aus Jira, statt wöchentlich PowerPoint zu bauen. Bei 20 Projektleitern sind das rund 80 Stunden im Monat. (U-02, U-03, U-06)
+2. **Steering-Meeting fertig vorbereitet:** Rote Projekte, Entscheidungsbedarf und Engpässe ergeben automatisch die Agenda; Entscheidungen und Maßnahmen werden im Tool festgehalten. (O-01, E-01 bis E-03, S-05)
+3. **Ein Portfolio für alle Projekte:** Jira-Projekte, Projekte ohne Jira und künftig Umsteiger aus MS Project in einer Sicht, eingerichtet in einer Stunde, auf Deutsch, mit Daten in der EU. (P-01, S-03, I-02)
+
+Diese drei Punkte entscheiden über Prioritäten: Was keinen davon stärkt, kommt später. Sie gelten als Annahme, bis die PMO-Gespräche sie bestätigen.
 
 ## Vorgehen
 
@@ -20,15 +32,15 @@ Erst das Problem bestätigen, dann bauen: Bis zum ersten Code vergehen nur drei 
 
 ```mermaid
 flowchart TD
-    P1["1 · Discovery (2 Wochen)<br/>5–10 Gespräche mit PMO-Leitungen, Wettbewerb, offene Fragen"]
+    P1["1 · Discovery (2 Wochen)<br/>5–10 Gespräche mit PMO-Leitungen, Positionierung und Produktform bestätigen"]
     G1{{"Gate: mind. 5 PMOs bestätigen das Problem und würden testen"}}
-    P2["2 · Klick-Prototyp (1 Woche)<br/>Vier Kernansichten mit Beispieldaten"]
+    P2["2 · Klick-Prototyp (1 Woche)<br/>Vier Kernansichten mit Daten aus der Jira-Testinstanz"]
     G2{{"Gate: 2–3 Unternehmen sagen einen Pilot mit echten Jira-Daten zu"}}
-    P3["3 · MVP-Entwicklung (6–8 Wochen)<br/>Die 20 Must-Anforderungen"]
+    P3["3 · MVP-Entwicklung (8–10 Wochen)<br/>Die 27 Must-Anforderungen: Zeitplan, Standardbericht, Budget, Heatmap"]
     G3{{"Gate: Sicherheitscheck bestanden, Pilotkunden eingerichtet"}}
     P4["4 · Pilot (8 Wochen)<br/>Wöchentliche Nutzung, Release alle 2 Wochen"]
     G4{{"Gate: Pilotkunden nutzen es wöchentlich und wollen zahlen"}}
-    P5["5 · Markteintritt (ab Monat 5)<br/>Pentest, AV-Vertrag, Preisseite, Vertrieb"]
+    P5["5 · Markteintritt (ab Monat 6)<br/>Pentest, AV-Vertrag, Preisseite, Vertrieb"]
     P1 --> G1 --> P2 --> G2 --> P3 --> G3 --> P4 --> G4 --> P5
 ```
 
@@ -37,7 +49,9 @@ So läuft die Entwicklung mit Claude Code ab:
 1. Diese Anforderungsliste ist die Spezifikation im Repository (zusammen mit `CLAUDE.md`).
 2. Claude Code baut Modul für Modul: Datenmodell und Login, dann Jira-Sync, Portfolio, Status-Updates, Bericht, Kapazität.
 3. Nach jedem Modul: automatische Tests, Deploy auf eine Testumgebung, Prüfung mit der Jira-Testinstanz.
-4. Sicherheit, Mandantentrennung und Code-Qualität prüft ein erfahrener Entwickler mit. Diesen Teil nicht ungeprüft der KI überlassen.
+4. Weil kein Entwickler im Team ist, ersetzen feste Leitplanken das Code-Review: automatische Tests je Anforderung, bewährte Standarddienste für Login, Datenbank und Hosting statt Eigenbau, und vor dem ersten echten Kunden ein zugekaufter externer Sicherheitscheck (Pentest).
+
+**Testumgebung:** Als Pilot dient die eigene Jira-Cloud-Instanz. Claude befüllt sie mit 8–10 Beispiel-Spaces unterschiedlicher Art (z. B. Scrum-Softwareprojekt, Kanban-Betrieb, Marketing als Business-Space, Bau- oder Infrastrukturprojekt mit Meilensteinen). So lässt sich von Anfang an testen, wie das Cockpit mit unterschiedlich aufgebauten Spaces umgeht. Echte Pilotkunden kommen in Phase 4 dazu.
 
 ## Rollen und Nutzer
 
@@ -46,46 +60,75 @@ So läuft die Entwicklung mit Claude Code ab:
 | PMO | Überblick über alle Projekte, Engpässe, fertige Berichte | Portfolio pflegen, Updates einfordern, Berichte erzeugen, Kapazitäten planen |
 | Projektleiter | Wenig Aufwand für das Reporting | Steckbrief und Meilensteine pflegen, wöchentliches Update bestätigen, Bedarf an Ressourcen melden |
 | Management / Lenkungsausschuss | Status auf einen Blick, Entscheidungsbedarf | Portfolio und Berichte lesen, Kommentare geben |
-| Ressourcenverantwortliche (Linienleitung) | Wer aus meinem Team ist wann wo eingeplant | Kapazitäten und Abwesenheiten pflegen, Allokationen bestätigen |
+| Ressourcenverantwortliche (Linienleitung) | Wer aus meinem Team ist wann wo eingeplant | Kapazitäten und Abwesenheiten pflegen, Zuordnungen bestätigen |
 
 ## Funktionale Anforderungen
 
-35 Anforderungen in 7 Modulen. Die 20 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
+62 Anforderungen in 12 Modulen. Die 27 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
+
+Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, Kernmeilensteine, Budget und Personentage. Aufgabenplanung bleibt in Jira. So wird es kein zweites MS Project, sondern die einfache Sicht darüber.
 
 | ID | Modul | Anforderung | Priorität |
 | --- | --- | --- | --- |
-| P-01 | Portfolio | Portfolio-Liste aller Projekte mit Gesamtampel und Teilampeln (Termin, Budget, Ressourcen), Phase, Projektleiter, Enddatum | Must (MVP) |
-| P-02 | Portfolio | Filtern und Gruppieren nach Programm, Bereich, Priorität, Phase, Ampel | Must (MVP) |
-| P-03 | Portfolio | Portfolio-Timeline: Projekte als Balken mit Meilensteinen | Must (MVP) |
+| P-01 | Portfolio | Portfolio-Liste aller Projekte (Jira-Spaces und manuelle Projekte) mit Gesamtampel und Teilampeln (Scope, Termin, Budget, Ressourcen), Phase, Projektleiter, Enddatum | Must (MVP) |
+| P-02 | Portfolio | Filtern und Gruppieren nach Programm, Bereich, Priorität, Phase, Ampel, Herkunft (Jira oder manuell) | Must (MVP) |
+| P-03 | Portfolio | Portfolio-Timeline: alle Projekte als Balken mit Phasen und Kernmeilensteinen | Must (MVP) |
 | P-04 | Portfolio | Ampel-Vorschlag aus Jira-Daten (Verzug, überfällige Meilensteine, Blocker), manuell übersteuerbar mit Begründung | Should (V1) |
 | P-05 | Portfolio | Ampel-Historie und Trend pro Projekt | Should (V1) |
 | P-06 | Portfolio | Priorisierung per Score (Nutzen, Dringlichkeit, Risiko) | Could (später) |
+| P-07 | Portfolio | Ebenen über den Projekten: Programme und Portfolios frei anlegen, Projekte zuordnen, Kennzahlen, Ampeln und Ressourcenbedarf auf diese Ebene verdichten | Must (MVP) |
+| P-08 | Portfolio | Frühwarnung bei Mustern: Ampel seit drei Updates gelb, Meilenstein mehrfach verschoben, Update überfällig | Should (V1) |
+| P-09 | Portfolio | KI-Assistent „Frag dein Portfolio“: Fragen in normaler Sprache, Antworten mit Verweis auf die Projekte | Could (später) |
+| O-01 | Übersichten | Management-Übersicht auf einen Blick: Fortschritt, rote Projekte, kritischer Pfad, offene Entscheidungen, Ressourcen-Engpässe | Must (MVP) |
+| O-02 | Übersichten | Startseite je Rolle: PMO (fehlende Updates, Konflikte), Projektleiter (meine Projekte, fällige Updates), Linienleitung (mein Team) | Should (V1) |
+| O-03 | Übersichten | Lesefreundliche Ansicht auf dem Handy für Management | Could (später) |
+| G-01 | Zeitplan | Zeitplan je Projekt auf Steuerungsebene: Phasen und Kernmeilensteine als Gantt, Start und Ende per Drag-and-Drop verschieben und verlängern | Must (MVP) |
+| G-02 | Zeitplan | Abhängigkeiten zwischen Phasen und Meilensteinen, auch projektübergreifend (Ende-Start, mit Puffer) | Should (V1) |
+| G-03 | Zeitplan | Automatisches Umplanen: Verschiebt sich ein Termin, verschieben sich abhängige Termine mit; Vorschau der Folgen und Bestätigung vor dem Speichern | Should (V1) |
+| G-04 | Zeitplan | Kritischen Pfad je Projekt und projektübergreifend hervorheben | Should (V1) |
+| G-05 | Zeitplan | Basisplan speichern und Abweichung zwischen Basisplan und aktuellem Plan anzeigen | Should (V1) |
+| G-06 | Zeitplan | Phasenmodell mit Gates einstellbar (z. B. Initiierung, Planung, Umsetzung, Abschluss), Checkliste je Gate | Should (V1) |
 | S-01 | Steckbrief | Ziel, Nutzen, Scope, Projektleiter, Sponsor, Start, Ende, Plan-Budget | Must (MVP) |
 | S-02 | Steckbrief | Meilensteine mit Plan- und Ist-Datum, optional mit Jira-Epic oder -Version verknüpft | Must (MVP) |
-| S-03 | Steckbrief | Projekte ohne Jira manuell führen | Should (V1) |
+| S-03 | Steckbrief | Projekte ohne Jira direkt im Cockpit anlegen und pflegen, mit denselben Feldern, Meilensteinen und Status-Updates wie Jira-Projekte | Must (MVP) |
 | S-04 | Steckbrief | Risiken und Issues (Wahrscheinlichkeit, Auswirkung, Maßnahme, Owner) | Should (V1) |
-| S-05 | Steckbrief | Entscheidungslog | Could (später) |
-| U-01 | Status-Updates | Update-Rhythmus je Projekt (wöchentlich, 14-tägig) mit Erinnerung per Mail oder Teams | Must (MVP) |
-| U-02 | Status-Updates | Update-Formular: Ampel, Erreichtes, nächste Schritte, Risiken, Hilfe nötig | Must (MVP) |
+| S-05 | Steckbrief | Entscheidungslog je Projekt und für das Steering: Entscheidung, Datum, Gremium, Begründung, betroffene Projekte | Should (V1) |
+| S-06 | Steckbrief | Change Requests: Scope-Änderung beantragen, bewerten und genehmigen, mit Wirkung auf Termin und Budget | Could (später) |
+| S-07 | Steckbrief | Projektabschluss mit Zielerreichung und Lessons Learned | Could (später) |
+| U-01 | Status-Updates | Update-Rhythmus je Projekt (wöchentlich, 14-tägig) mit Erinnerung per E-Mail | Must (MVP) |
+| U-02 | Status-Updates | Standardisierter Statusbericht: feste Dimensionen Scope, Termin, Budget und Ressourcen mit Ampel und Kommentar, Fortschritt in %, Erreichtes, Nächstes, Risiken, Entscheidungsbedarf; vorbefüllt aus den hinterlegten Daten | Must (MVP) |
 | U-03 | Status-Updates | KI-Entwurf des Updates aus der Jira-Aktivität der Periode; Projektleiter prüft und sendet | Must (MVP) |
 | U-04 | Status-Updates | PMO-Übersicht fehlender Updates | Must (MVP) |
-| R-01 | Berichte | Lenkungsausschuss-Bericht als PDF: Portfolio-Übersicht plus eine Seite je Projekt | Must (MVP) |
-| R-02 | Berichte | Zeitgesteuerter Versand an einen Verteiler | Should (V1) |
+| U-05 | Status-Updates | Erinnerungen und Zusammenfassungen zusätzlich in Microsoft Teams oder Slack | Could (später) |
+| U-06 | Status-Updates | Spracheingabe: Projektleiter spricht den Status ein, die KI überträgt ihn in den Standardbericht zur Prüfung | Should (V1) |
+| U-07 | Status-Updates | Kommentare und @Erwähnungen an Projekten; E-Mail, wenn ein Projekt auf Rot wechselt | Should (V1) |
+| E-01 | Entscheidungen und Steering | Entscheidungsbedarf aus den Status-Updates sammeln und als Liste für das Steering anzeigen | Must (MVP) |
+| E-02 | Entscheidungen und Steering | Steering-Meeting: Agenda automatisch aus roten Projekten und Entscheidungsbedarf, Protokoll mit Entscheidungen (ins Entscheidungslog S-05) und Maßnahmen | Should (V1) |
+| E-03 | Entscheidungen und Steering | Maßnahmen aus dem Steering mit Owner, Termin und Status nachverfolgen | Should (V1) |
+| B-01 | Budget | Budget je Projekt manuell: Plan, Ist und Prognose; Budgetampel daraus berechnet | Must (MVP) |
+| B-02 | Budget | Ist-Kosten per Excel- oder CSV-Import aktualisieren | Should (V1) |
+| B-03 | Budget | SAP-Anbindung für Ist-Kosten (z. B. S/4HANA, PS/CO), Ausbaustufe 2 oder 3 | Could (später) |
+| R-01 | Berichte | Lenkungsausschuss-Bericht als PDF: Portfolio-Übersicht plus eine Seite je Projekt im Standardformat (U-02) | Must (MVP) |
+| R-02 | Berichte | Zeitgesteuerter Versand per E-Mail an einen Verteiler | Should (V1) |
 | R-03 | Berichte | KI-Zusammenfassung des Portfolios: Was hat sich geändert, wo besteht Handlungsbedarf | Should (V1) |
 | R-04 | Berichte | Export nach Excel und PowerPoint | Could (später) |
-| K-01 | Ressourcen | Personen und Rollen mit Kapazität (FTE oder Stunden pro Woche) und groben Abwesenheiten | Must (MVP) |
-| K-02 | Ressourcen | Allokation von Person oder Rolle auf ein Projekt in Prozent je Monat | Must (MVP) |
-| K-03 | Ressourcen | Heatmap Auslastung Person × Monat, Überbuchung über 100 % markiert | Must (MVP) |
-| K-04 | Ressourcen | Engpass-Ansicht: welche Projekte wann um dieselben Personen konkurrieren | Must (MVP) |
-| K-05 | Ressourcen | Planung auf Rollenebene (Platzhalter wie „2× Backend“) vor der Namenszuordnung | Should (V1) |
+| R-05 | Berichte | Berichtsvorlage je Mandant festlegen: Logo, Abschnitte, Reihenfolge | Should (V1) |
+| K-01 | Ressourcen | Personen und Rollen mit verfügbaren Personentagen pro Monat und groben Abwesenheiten | Must (MVP) |
+| K-02 | Ressourcen | Ressourcenbedarf je Projekt wie im Projektantrag: Personentage je Rolle oder Person und Monat | Must (MVP) |
+| K-03 | Ressourcen | Heatmap Auslastung Person bzw. Rolle × Monat (geplante gegen verfügbare Personentage), Überbuchung markiert | Must (MVP) |
+| K-04 | Ressourcen | Engpass-Ansicht: welche Projekte wann um dieselben Personen oder Rollen konkurrieren | Must (MVP) |
+| K-05 | Ressourcen | Bedarf auf Rollenebene später konkreten Personen zuordnen, mit Hinweis auf noch offene Zuordnungen | Should (V1) |
 | K-06 | Ressourcen | Was-wäre-wenn: Projekt verschieben und Auswirkung auf die Auslastung sehen | Could (später) |
 | K-07 | Ressourcen | Plan-Ist-Abgleich mit Jira-Worklogs oder Tempo | Could (später) |
-| J-01 | Jira-Integration | Verbindung zu Jira Cloud per OAuth 2.0; Zuordnung Projekt zu Jira-Spaces oder Epics per JQL | Must (MVP) |
+| I-01 | Projektanträge | Projektantrag: Idee mit Nutzen, Kosten und Personentagen erfassen, bewerten und freigeben; freigegebene Anträge werden zu Projekten | Should (V1) |
+| I-02 | Projektanträge | Bestehende Projektlisten aus Excel und MS Project importieren | Should (V1) |
+| J-01 | Jira-Integration | Verbindung zu Jira Cloud (Standard); ein Jira-Space entspricht einem Projekt im Cockpit | Must (MVP) |
 | J-02 | Jira-Integration | Sync (stündlich und manuell) von Status, Fortschritt, Fälligkeiten | Must (MVP) |
 | J-03 | Jira-Integration | Deep Links zurück nach Jira | Must (MVP) |
 | J-04 | Jira-Integration | Echtzeit-Updates per Webhook | Could (später) |
-| A-01 | Administration | Login per Microsoft- oder Google-Konto | Must (MVP) |
-| A-02 | Administration | Rollen und Rechte: Admin, PMO, Projektleiter, Leser | Must (MVP) |
+| J-05 | Jira-Integration | Abbildung je Space einstellbar: welche Vorgangstypen als Meilenstein, Arbeitspaket oder Risiko zählen und welche Status als erledigt; Vorlagen für Scrum-, Kanban- und Business-Spaces | Must (MVP) |
+| A-01 | Administration | Login per Microsoft- oder Google-Konto (bei einer Jira-App: Jira-Konto) | Must (MVP) |
+| A-02 | Administration | Rollen und Rechte: Admin, PMO, Projektleiter, Leser; Budgetdaten nur für berechtigte Rollen | Must (MVP) |
 | A-03 | Administration | Mandantentrennung in der Datenbank ab Tag 1 | Must (MVP) |
 | A-04 | Administration | Ampelkriterien und Zusatzfelder konfigurierbar | Should (V1) |
 | A-05 | Administration | Audit-Log aller Änderungen | Should (V1) |
@@ -98,10 +141,12 @@ Für DACH-Kunden entscheiden Datenschutz und schnelle Einrichtung über den Kauf
 | --- | --- |
 | Datenschutz | Hosting in der EU (z. B. Frankfurt), AV-Vertrag, nur benötigte Jira-Felder speichern (keine Kommentare, keine Anhänge) |
 | KI | Verarbeitung in der EU möglich, kein Training mit Kundendaten, pro Mandant abschaltbar |
-| Sicherheit | Jira-Tokens verschlüsselt, minimale OAuth-Berechtigungen (nur Lesen), Mandantentrennung per Row-Level-Security, tägliche Backups, Pentest vor Verkaufsstart |
+| Sicherheit | Jira-Zugriff nur lesend, Zugangsdaten verschlüsselt, Mandantentrennung in der Datenbank, tägliche Backups, externer Pentest vor dem ersten echten Kunden |
+| Qualität ohne eigenes Entwicklerteam | Automatische Tests je Anforderung, Standarddienste statt Eigenbau, regelmäßige Updates der Bibliotheken, jede Änderung über Pull Request mit Testergebnis |
 | Performance | Portfolio mit 200 Projekten lädt in unter 2 s; Sync von 10.000 Jira-Issues in unter 5 min |
 | Einrichtung | Vom ersten Login bis zum ersten Portfolio unter 60 min, ohne Beratung |
 | Sprache | Deutsch und Englisch, Berichte in beiden Sprachen |
+| Benachrichtigungen | Zum Start nur E-Mail; Anbindung von Teams und Slack so vorsehen, dass sie später ohne Umbau dazukommt |
 | Verfügbarkeit | 99,5 % im Monat, Statusseite |
 
 ## Datenmodell und Jira-Integration
@@ -110,23 +155,36 @@ Jira bleibt die Quelle für Umsetzung und Fortschritt, das Cockpit hält alles z
 
 | Entität | Kernfelder | Quelle |
 | --- | --- | --- |
-| Mandant | Name, Jira-Site, Einstellungen, KI an/aus | Cockpit |
-| Nutzer | Name, E-Mail, Rolle | Cockpit (Login per SSO) |
-| Projekt | Ziel, Nutzen, Scope, PL, Sponsor, Phase, Start, Ende, Budget, Priorität, Ampel | Cockpit |
-| Jira-Verknüpfung | Projekt-ID, JQL bzw. Epic- oder Space-Keys, letzter Sync | Cockpit |
-| Fortschritt | Issues gesamt/erledigt, überfällig, Blocker, Story Points | Jira (berechnet beim Sync) |
-| Meilenstein | Name, Plan-Datum, Ist-Datum, optional Jira-Epic oder -Version | Cockpit, Datum optional aus Jira |
-| Status-Update | Periode, Ampel, Erreichtes, Nächstes, Risiken, KI-Entwurf ja/nein | Cockpit |
+| Mandant | Name, Jira-Site, Einstellungen, Berichtsvorlage, KI an/aus | Cockpit |
+| Nutzer | Name, E-Mail, Rolle | Cockpit (Login per SSO bzw. Jira-Konto) |
+| Portfolio / Programm | Name, Verantwortliche, übergeordnete Ebene, zugeordnete Projekte | Cockpit |
+| Projektantrag | Idee, Nutzen, Kosten, Personentage, Bewertung, Freigabestatus | Cockpit |
+| Projekt | Herkunft (Jira-Space oder manuell), Ziel, Nutzen, Scope, PL, Sponsor, Phasenmodell, Start, Ende, Priorität, Ampeln | Cockpit; bei Jira-Projekten verknüpft mit genau einem Space |
+| Space-Abbildung | Space-Key, Vorlage (Scrum, Kanban, Business), Vorgangstyp → Meilenstein / Arbeitspaket / Risiko, Status → erledigt, letzter Sync | Cockpit |
+| Fortschritt | Issues gesamt/erledigt, überfällig, Blocker, Story Points | Jira (berechnet beim Sync über die Space-Abbildung) |
+| Phase | Projekt, Name, Start, Ende, Gate mit Checkliste | Cockpit |
+| Meilenstein | Projekt, Name, Plan-Datum, Ist-Datum, optional Jira-Vorgang oder -Version | Cockpit, Datum optional aus Jira |
+| Abhängigkeit | Vorgänger, Nachfolger (Phase oder Meilenstein, auch projektübergreifend), Puffer in Tagen | Cockpit |
+| Basisplan | Zeitpunkt, gespeicherte Termine aller Phasen und Meilensteine | Cockpit |
+| Status-Update | Periode, Ampeln Scope/Termin/Budget/Ressourcen mit Kommentar, Fortschritt %, Erreichtes, Nächstes, Risiken, Entscheidungsbedarf, Quelle (Formular, KI-Entwurf, Sprache) | Cockpit |
 | Risiko | Beschreibung, Wahrscheinlichkeit, Auswirkung, Maßnahme, Owner | Cockpit |
-| Ressource | Person oder Rolle, Team, Kapazität (FTE), Abwesenheiten | Cockpit (später Import aus HR/Entra ID) |
-| Allokation | Ressource, Projekt, Monat, Prozent | Cockpit |
+| Entscheidung | Datum, Gremium, Inhalt, Begründung, betroffene Projekte | Cockpit (aus Status-Updates und Steering) |
+| Maßnahme | Inhalt, Owner, Termin, Status, Herkunft (Steering-Meeting) | Cockpit |
+| Budget | Projekt, Plan, Ist, Prognose, Stand | Cockpit (manuell, später Import aus Excel oder SAP) |
+| Rolle | Bezeichnung (z. B. Backend, Projektleitung, Fachbereich) | Cockpit |
+| Person | Name, Team, Rollen, verfügbare Personentage pro Monat, Abwesenheiten | Cockpit (später Import aus HR/Entra ID) |
+| Ressourcenbedarf | Projekt, Rolle oder Person, Monat, Personentage | Cockpit (wie im Projektantrag) |
 | Bericht | Typ, Zeitraum, Empfänger, PDF | Cockpit |
 
-Technisch liest der Sync per Jira-REST-API (Suche per JQL) nur die nötigen Felder und speichert pro Projekt verdichtete Kennzahlen. Die Rohdaten der Tickets bleiben in Jira.
+Technisch liest der Sync per Jira-REST-API (Suche per JQL) nur die nötigen Felder und speichert pro Projekt verdichtete Kennzahlen. Die Rohdaten der Tickets bleiben in Jira. Weil Spaces unterschiedlich aufgebaut sind, übersetzt die Space-Abbildung jeden Space in dasselbe Grundmodell (Meilensteine, Arbeitspakete, Risiken, offen/erledigt). Erst darauf bauen Ampeln und die Verdichtung auf Programm- und Portfolioebene auf.
 
 ## Technische Architektur
 
-Empfehlung (noch nicht entschieden): eine eigenständige SaaS, keine Forge-App. Sie funktioniert auch für Projekte außerhalb von Jira, lässt sich frei in der EU hosten und entsteht mit einem Standard-Stack, den Claude Code sehr gut beherrscht.
+Empfehlung (vorläufig, endgültig nach den PMO-Gesprächen): ein eigenes Tool mit Jira als erster und bester Anbindung. Die Anforderungen gehen über Jira hinaus (Projekte ohne Jira, Import aus MS Project, später SAP), und die Umsteiger von Project Online arbeiten oft nicht oder nur teilweise mit Jira. Als Jira-App wäre das Cockpit auf Jira-Kunden beschränkt und würde direkt mit Atlassian konkurrieren, das Kapazitätsplanung und Budgets gerade selbst in Jira einführt.
+
+Ohne eigenen Entwickler gilt: fertige Dienste für Login, Datenbank und Hosting nutzen, nichts davon selbst bauen. Die Kernlogik bleibt von der Jira-Anbindung getrennt, damit weitere Quellen (MS Planner, Excel, SAP) dazukommen können. Eine kleine Jira-App kann später zusätzlich als Vertriebsweg über den Atlassian Marketplace dienen; Forge würde dabei EU-Datenresidenz unterstützen ([Atlassian](https://developer.atlassian.com/platform/forge/data-residency)).
+
+Eigenes Tool: eine Web-App in der EU, die Jira nur liest.
 
 ```mermaid
 flowchart TB
@@ -139,7 +197,7 @@ flowchart TB
     end
     J["Jira Cloud (extern)"]
     A["Claude API (extern)"]
-    M["Mail / Teams (extern)"]
+    M["E-Mail (extern; später Teams/Slack)"]
     B --> W
     W --> S
     W --> D
@@ -151,15 +209,18 @@ flowchart TB
     K --> M
 ```
 
-| Kriterium | Forge-App (läuft in Jira) | Eigenständige SaaS |
+| Kriterium | Jira-App (Forge) | Eigenständige SaaS |
 | --- | --- | --- |
-| Vertrieb | Atlassian Marketplace eingebaut | Direktvertrieb, Marketplace später möglich |
-| Projekte ohne Jira | kaum möglich | ja |
-| Hosting und Daten | Atlassian-Infrastruktur mit Plattform-Limits | frei wählbar, EU, volle Kontrolle |
-| Login | Jira-Konto | Microsoft- oder Google-Konto |
-| Bau mit Claude Code | plattformspezifisch, mehr Einschränkungen | Standard-Web-Stack |
+| Vertrieb | Atlassian Marketplace eingebaut, Abrechnung über Atlassian | Direktvertrieb, eigene Abrechnung |
+| Kundenkreis | nur Jira-Cloud-Kunden | auch Kunden ohne Jira |
+| Projekte ohne Jira | möglich, Daten im App-Speicher (Forge SQL) | möglich |
+| Betrieb und Sicherheit | Hosting, Login und Teile der Sicherheit übernimmt Atlassian | alles selbst verantwortet |
+| Daten in der EU | über Atlassian-Datenresidenz | frei wählbares EU-Hosting |
+| Login | Jira-Konto, nichts zu bauen | Microsoft- oder Google-Konto, selbst anzubinden |
+| Gestaltung und Umfang | an Plattform-Limits gebunden (Laufzeit, Speicher, Oberfläche) | frei |
+| Bau mit Claude Code | plattformspezifisch, weniger Beispiele | Standard-Web-Stack |
 
-Vorgeschlagener Stack:
+Stack für das eigene Tool (vorläufig):
 
 - **Web-App und API:** Next.js mit TypeScript
 - **Datenbank:** PostgreSQL in der EU (z. B. Supabase oder Neon)
@@ -169,27 +230,38 @@ Vorgeschlagener Stack:
 - **PDF-Berichte:** React-PDF oder Playwright
 - **Hintergrundjobs (Sync, Erinnerungen):** Job-Queue wie pg-boss oder Inngest
 
-## Offene Fragen und Annahmen
+## Entscheidungen und offene Fragen
 
-- [ ] **Zielgruppe:** IT-PMOs mit viel Jira oder gemischte Unternehmens-PMOs mit Projekten auch außerhalb von Jira?
-- [ ] **Pilot:** Gibt es ein Unternehmen (eigenes oder ein Kunde), das ab Tag 1 mit echten Daten testet?
-- [ ] **Jira-Variante:** Nur Jira Cloud (Annahme) oder auch Data Center?
-- [ ] **Was ist ein „Projekt“ in Jira:** ein Space, ein Epic, eine Initiative oder ein Filter?
-- [ ] **Kapazität:** in Prozent/FTE pro Monat (Annahme) oder in Stunden pro Woche?
-- [ ] **Entwicklung:** selbst mit Claude Code, mit einem Freelancer oder mit einem Team? Wie viel Programmiererfahrung ist da?
-- [ ] **Vertrieb:** Atlassian Marketplace, direkter Vertrieb oder beides?
-- [ ] **Preismodell:** pro Nutzer, pro PMO-Lizenz oder pro Anzahl Projekte?
-- [ ] **Benachrichtigungen:** Microsoft Teams, Slack oder nur E-Mail?
-- [ ] **Budget und Zeit:** Wie viele Stunden pro Woche und welches Budget für Hosting, Tools und Pentest?
+Elf Grundsatzfragen sind seit 02.12.2026 geklärt, drei sind noch offen. Die Entscheidungen sind oben in Anforderungen, Datenmodell und Architektur eingearbeitet.
+
+| Thema | Entscheidung | Wirkt auf |
+| --- | --- | --- |
+| Positionierung | Drei Mehrwerte: Reporting fast ohne Aufwand, Steering fertig vorbereitet, ein Portfolio für alle Projekte. Sie steuern die Prioritäten | Produktidee, alle Module |
+| Produktform | Eigenes Tool mit Jira als erster Anbindung (vorläufig, endgültig nach den PMO-Gesprächen); Jira-App später optional als Vertriebsweg | Architektur, Vertrieb |
+| Zielgruppe | Steuerungsebene: Management, PMO, Projektleiter. Jira-Projekte plus Projekte, die nur im Cockpit angelegt werden | P-01, P-02, S-03 |
+| Pilot | Eigene Jira-Cloud-Instanz als Testinstanz, von Claude mit Beispiel-Spaces verschiedener Art befüllt | Vorgehen, nächste Schritte |
+| Jira-Variante | Nur Jira Cloud (Standard) | J-01 |
+| Projekt in Jira | Ein Space ist ein Projekt. Unterschiedlich aufgebaute Spaces werden über eine Space-Abbildung vereinheitlicht und auf Programme und Portfolios verdichtet | J-01, J-05, P-07 |
+| Kapazität | Wie im Projektantrag: Personentage je Rolle oder Person und Monat | K-01 bis K-05 |
+| Entwicklung | Komplett mit Claude Code, kein Entwickler im Team | Vorgehen, Qualität, Architektur |
+| Benachrichtigungen | Zum Start E-Mail; Teams und Slack später | U-01, U-05 |
+| Zeitplanung | MS-Project-Funktionen vereinfacht (Gantt, Drag-and-Drop, Abhängigkeiten, Umplanen), aber nur für Phasen und Kernmeilensteine, keine Aufgabenplanung | G-01 bis G-06 |
+| Budget | Zuerst manuell (Plan, Ist, Prognose), dann Excel-Import, SAP in Ausbaustufe 2 oder 3 | B-01 bis B-03 |
+
+Noch offen:
+
+- [ ] **Bestätigung von Produktform und Positionierung:** in den PMO-Gesprächen mit vier Prüffragen: Wie viele Stunden kostet das Reporting heute? Wie wird das Steering vorbereitet? Welcher Anteil der Projekte läuft nicht in Jira? Was würdet ihr zahlen?
+- [ ] **Preismodell:** pro Nutzer, pro PMO-Lizenz oder pro Anzahl Projekte; in den Gesprächen testen
+- [ ] **Budget und Zeit:** Stunden pro Woche und Budget für Hosting, Tools und Pentest
 
 ## Nächste Schritte (2 Wochen)
 
 Ziel: Das Problem ist bestätigt und ein klickbarer Prototyp ist von echten PMOs gesehen worden.
 
-- [ ] Offene Fragen oben beantworten
-- [ ] 5 Gespräche mit PMO-Leitungen führen: Wie reporten sie heute, was kostet es sie, was würden sie zahlen?
-- [ ] Klick-Prototyp der vier Kernansichten bauen lassen (Portfolio, Projektseite mit Update, Bericht, Kapazitäts-Heatmap)
-- [ ] Prototyp in den Gesprächen zeigen und die Must-Liste schärfen
-- [ ] Kostenlose Jira-Cloud-Testinstanz mit Beispielprojekten anlegen
-- [ ] Architektur festlegen
-- [x] Eigenes GitHub-Repository für das PMO-Cockpit anlegen (getrennt von der ESG-Plattform)
+- [x] Grundsatzfragen beantwortet, Positionierung und Produktform festgelegt (02.12.2026)
+- [x] Eigenes GitHub-Repository PMO-cockpit angelegt, getrennt von der ESG-Plattform
+- [ ] Gesprächsleitfaden für die PMO-Gespräche mit den vier Prüffragen erstellen
+- [ ] Jira-Testinstanz mit 8–10 Beispiel-Spaces verschiedener Art befüllen (Scrum, Kanban, Business, Projekt mit Meilensteinen), inklusive Personen, Rollen und Personentagen
+- [ ] Klick-Prototyp der vier Kernansichten mit Daten aus der Testinstanz, mit Fokus auf die drei Mehrwerte (Portfolio, Statusbericht per Sprache oder KI-Entwurf, Steering-Agenda, Kapazitäts-Heatmap)
+- [ ] 5 Gespräche mit PMO-Leitungen führen, auch mit Umsteigern von Project Online; Prototyp zeigen, Preismodell testen
+- [ ] Zeit- und Budgetrahmen festlegen
