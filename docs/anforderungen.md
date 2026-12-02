@@ -1,6 +1,6 @@
 # PMO-Cockpit für Jira – Vorgehen & Anforderungen (MVP)
 
-Stand: 02.12.2026 · Version 5 (Großunternehmen und Power BI ergänzt) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
+Stand: 02.12.2026 · Version 6 (Gestaltung, Mobil, Steering-Markierung) · Quelle: [Anforderungsdokument in Claude](https://claude.ai/artifact/DvHxBv1dExBu827RUR9MTg)
 
 > Diese Datei ist die Basis für die Umsetzung. Änderungen an Anforderungen werden hier per Pull Request gepflegt;
 > IDs (z. B. `K-03`) bleiben stabil und werden in Commits, PRs und Tests referenziert.
@@ -36,7 +36,7 @@ flowchart TD
     G1{{"Gate: mind. 5 PMOs bestätigen das Problem und würden testen"}}
     P2["2 · Klick-Prototyp (1 Woche)<br/>Vier Kernansichten mit Daten aus der Jira-Testinstanz"]
     G2{{"Gate: 2–3 Unternehmen sagen einen Pilot mit echten Jira-Daten zu"}}
-    P3["3 · MVP-Entwicklung (8–10 Wochen)<br/>Die 30 Must-Anforderungen: Zeitplan, Standardbericht, Budget, Heatmap"]
+    P3["3 · MVP-Entwicklung (8–10 Wochen)<br/>Die 32 Must-Anforderungen: Zeitplan, Standardbericht, Budget, Heatmap"]
     G3{{"Gate: Sicherheitscheck bestanden, Pilotkunden eingerichtet"}}
     P4["4 · Pilot (8 Wochen)<br/>Wöchentliche Nutzung, Release alle 2 Wochen"]
     G4{{"Gate: Pilotkunden nutzen es wöchentlich und wollen zahlen"}}
@@ -64,7 +64,7 @@ So läuft die Entwicklung mit Claude Code ab:
 
 ## Funktionale Anforderungen
 
-70 Anforderungen in 12 Modulen. Die 30 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
+71 Anforderungen in 12 Modulen. Die 32 Must-Anforderungen bilden den MVP, alles andere kommt nach dem Pilot.
 
 Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, Kernmeilensteine, Budget und Personentage. Aufgabenplanung bleibt in Jira. So wird es kein zweites MS Project, sondern die einfache Sicht darüber.
 
@@ -79,9 +79,10 @@ Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, K
 | P-07 | Portfolio | Ebenen über den Projekten: Programme und Portfolios frei anlegen, Projekte zuordnen, Kennzahlen, Ampeln und Ressourcenbedarf auf diese Ebene verdichten | Must (MVP) |
 | P-08 | Portfolio | Frühwarnung bei Mustern: Ampel seit drei Updates gelb, Meilenstein mehrfach verschoben, Update überfällig | Should (V1) |
 | P-09 | Portfolio | KI-Assistent „Frag dein Portfolio“: Fragen in normaler Sprache, Antworten mit Verweis auf die Projekte | Could (später) |
-| O-01 | Übersichten | Management-Übersicht auf einen Blick: Fortschritt, rote Projekte, kritischer Pfad, offene Entscheidungen, Ressourcen-Engpässe | Must (MVP) |
+| P-12 | Portfolio | Projekt mit einem Klick als „wichtig für das Steering“ markieren, auch am Handy; es erscheint dann automatisch im Steuerungs-Dashboard (O-01) und in der Steering-Agenda (E-02) | Must (MVP) |
+| O-01 | Übersichten | Steuerungs-Dashboard für das Multiprojekt-Steering: als wichtig markierte und alle roten Projekte mit Fortschritt, kritischem Pfad, offenen Entscheidungen und Ressourcen-Engpässen auf einen Blick | Must (MVP) |
 | O-02 | Übersichten | Startseite je Rolle: PMO (fehlende Updates, Konflikte), Projektleiter (meine Projekte, fällige Updates), Linienleitung (mein Team) | Should (V1) |
-| O-03 | Übersichten | Lesefreundliche Ansicht auf dem Handy für Management | Could (später) |
+| O-03 | Übersichten | Mobile Nutzung: Dashboard und Projekte lesen, Status-Update abgeben, Projekt als wichtig markieren und kommentieren, am Handy genauso einfach wie am Laptop | Must (MVP) |
 | G-01 | Zeitplan | Zeitplan je Projekt auf Steuerungsebene: Phasen und Kernmeilensteine als Gantt, Start und Ende per Drag-and-Drop verschieben und verlängern | Must (MVP) |
 | G-02 | Zeitplan | Abhängigkeiten zwischen Phasen und Meilensteinen, auch projektübergreifend (Ende-Start, mit Puffer) | Should (V1) |
 | G-03 | Zeitplan | Automatisches Umplanen: Verschiebt sich ein Termin, verschieben sich abhängige Termine mit; Vorschau der Folgen und Bestätigung vor dem Speichern | Should (V1) |
@@ -103,7 +104,7 @@ Leitlinie für den Umfang: Das Cockpit plant auf Steuerungsebene, also Phasen, K
 | U-06 | Status-Updates | Spracheingabe: Projektleiter spricht den Status ein, die KI überträgt ihn in den Standardbericht zur Prüfung | Should (V1) |
 | U-07 | Status-Updates | Kommentare und @Erwähnungen an Projekten; E-Mail, wenn ein Projekt auf Rot wechselt | Should (V1) |
 | E-01 | Entscheidungen und Steering | Entscheidungsbedarf aus den Status-Updates sammeln und als Liste für das Steering anzeigen | Must (MVP) |
-| E-02 | Entscheidungen und Steering | Steering-Meeting: Agenda automatisch aus roten Projekten und Entscheidungsbedarf, Protokoll mit Entscheidungen (ins Entscheidungslog S-05) und Maßnahmen | Should (V1) |
+| E-02 | Entscheidungen und Steering | Steering-Meeting: Agenda automatisch aus wichtigen und roten Projekten sowie dem Entscheidungsbedarf, Protokoll mit Entscheidungen (ins Entscheidungslog S-05) und Maßnahmen | Should (V1) |
 | E-03 | Entscheidungen und Steering | Maßnahmen aus dem Steering mit Owner, Termin und Status nachverfolgen | Should (V1) |
 | B-01 | Budget | Budget je Projekt manuell: Plan, Ist und Prognose; Budgetampel daraus berechnet | Must (MVP) |
 | B-02 | Budget | Ist-Kosten per Excel- oder CSV-Import aktualisieren | Should (V1) |
@@ -165,6 +166,8 @@ Für DACH-Kunden entscheiden Datenschutz und schnelle Einrichtung über den Kauf
 | Sprache | Deutsch und Englisch, Berichte in beiden Sprachen |
 | Benachrichtigungen | Zum Start nur E-Mail; Anbindung von Teams und Slack so vorsehen, dass sie später ohne Umbau dazukommt |
 | Verfügbarkeit | 99,5 % im Monat, Statusseite |
+| Gestaltung | Einfach, modern und wertig: klare Typografie, viel Weißraum, wenige ruhige Farben; Ampeln immer zusätzlich mit Text oder Symbol (barrierefrei); fertige, hochwertige Komponentenbibliothek statt Eigenbau; jede Kernaufgabe in höchstens drei Klicks |
+| Mobil | Für das Handy gebaut, nicht nachträglich angepasst: Dashboard lesen, Status abgeben (auch per Sprache), Projekt als wichtig markieren und kommentieren ohne Einschränkung; später als App auf dem Startbildschirm installierbar |
 
 ## Datenmodell und Jira-Integration
 
@@ -241,7 +244,7 @@ flowchart TB
 
 Stack für das eigene Tool (vorläufig):
 
-- **Web-App und API:** Next.js mit TypeScript
+- **Web-App und API:** Next.js mit TypeScript; Oberfläche mit einer fertigen Komponentenbibliothek (z. B. shadcn/ui mit Tailwind), von Anfang an für das Handy ausgelegt
 - **Datenbank:** PostgreSQL in der EU (z. B. Supabase oder Neon)
 - **Hosting:** Vercel (Region Frankfurt) oder Hetzner
 - **Login:** Microsoft Entra ID und Google über Auth.js
